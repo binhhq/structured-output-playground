@@ -1,0 +1,156 @@
+[
+  {
+    "expectedStage": "schema",
+    "expectedError": "UNSUPPORTED_VERSION",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/schemaVersion",
+        "value": "2.0.0"
+      }
+    ]
+  },
+  {
+    "expectedStage": "schema",
+    "expectedError": "TYPE_MISMATCH",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/0/type",
+        "value": "TABLE"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "DUPLICATE_ARTIFACT",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/1/id",
+        "value": "A01"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "DUPLICATE_NODE",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/0/data/nodes/1/id",
+        "value": "N1"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "UNKNOWN_NODE",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/0/data/edges/0/source",
+        "value": "N99"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "UNKNOWN_EVIDENCE",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/1/data/evidenceRefs",
+        "value": [
+          "E99"
+        ]
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "OBSERVED_NEEDS_EVIDENCE",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/1/data/claimType",
+        "value": "OBSERVED"
+      },
+      {
+        "op": "replace",
+        "path": "/artifacts/1/data/evidenceRefs",
+        "value": []
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "UNKNOWN_ARTIFACT",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/relationships/0/sourceId",
+        "value": "A99"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "UNKNOWN_TARGET_NODE",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/relationships/0/targetNodeId",
+        "value": "N99"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "TARGET_NOT_GRAPH",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/relationships/0/targetId",
+        "value": "A03"
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "ROW_WIDTH",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/2/data/rows/0",
+        "value": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "expectedStage": "semantic",
+    "expectedError": "RULE_WIDTH",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/artifacts/4/data/rules/0/then",
+        "value": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "expectedStage": "schema",
+    "expectedError": "UNEXPECTED_FIELD",
+    "patch": [
+      {
+        "op": "add",
+        "path": "/artifacts/1/reviewStatus",
+        "value": "ACCEPTED"
+      }
+    ]
+  }
+]

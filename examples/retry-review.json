@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Kiểm tra luồng đặt lệnh",
+  "summary": "Cần xác nhận cơ chế chống trùng khi gửi lại yêu cầu.",
+  "artifacts": [
+    {
+      "id": "A01",
+      "type": "GRAPH",
+      "title": "Luồng xử lý",
+      "data": {
+        "nodes": [
+          {
+            "id": "N1",
+            "label": "Receive Order"
+          },
+          {
+            "id": "N2",
+            "label": "Validate Order"
+          },
+          {
+            "id": "N3",
+            "label": "Insert Order"
+          }
+        ],
+        "edges": [
+          {
+            "source": "N1",
+            "target": "N2"
+          },
+          {
+            "source": "N2",
+            "target": "N3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "type": "FINDING",
+      "title": "Rủi ro tạo lệnh trùng",
+      "data": {
+        "severity": "HIGH",
+        "claimType": "INFERRED",
+        "description": "Đoạn mã chưa cho biết có ràng buộc duy nhất ở cơ sở dữ liệu hay không.",
+        "recommendation": "Kiểm tra unique constraint và thử gửi hai lần cùng requestId.",
+        "evidenceRefs": [
+          "E01"
+        ]
+      }
+    },
+    {
+      "id": "A03",
+      "type": "TABLE",
+      "title": "Ma trận chạy thử giả lập",
+      "data": {
+        "columns": [
+          "Số request",
+          "Cùng requestId",
+          "Số bản ghi sau commit",
+          "Đã chạy"
+        ],
+        "rows": [
+          [
+            1,
+            false,
+            1,
+            true
+          ],
+          [
+            2,
+            true,
+            null,
+            false
+          ],
+          [
+            0,
+            false,
+            0,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "A04",
+      "type": "DIFF",
+      "title": "Đề xuất thay đổi chưa chạy thử",
+      "data": {
+        "before": "orderRepository.insert(order);",
+        "after": "orderRepository.insertIfAbsent(order);",
+        "language": "java"
+      }
+    },
+    {
+      "id": "A05",
+      "type": "DECISION_TABLE",
+      "title": "Kỳ vọng chống trùng trong ví dụ",
+      "data": {
+        "conditions": [
+          "requestId đã tồn tại",
+          "Cùng nội dung"
+        ],
+        "actions": [
+          "Ghi mới",
+          "Kết quả"
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "when": [
+              false,
+              null
+            ],
+            "then": [
+              true,
+              "Tạo mới"
+            ]
+          },
+          {
+            "id": "R2",
+            "when": [
+              true,
+              true
+            ],
+            "then": [
+              false,
+              "Trả kết quả đã có"
+            ]
+          },
+          {
+            "id": "R3",
+            "when": [
+              true,
+              false
+            ],
+            "then": [
+              false,
+              "Báo xung đột"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "source": "OrderService.java (giả lập)",
+      "location": "dòng 42",
+      "excerpt": "orderRepository.insert(order);"
+    }
+  ],
+  "relationships": [
+    {
+      "sourceId": "A02",
+      "targetId": "A01",
+      "type": "AFFECTS",
+      "targetNodeId": "N3"
+    },
+    {
+      "sourceId": "A03",
+      "targetId": "A02",
+      "type": "RELATED_TO",
+      "targetNodeId": null
+    },
+    {
+      "sourceId": "A04",
+      "targetId": "A02",
+      "type": "RELATED_TO",
+      "targetNodeId": null
+    },
+    {
+      "sourceId": "A05",
+      "targetId": "A02",
+      "type": "RELATED_TO",
+      "targetNodeId": null
+    }
+  ]
+}
