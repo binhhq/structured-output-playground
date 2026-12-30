@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Kiểm tra luồng đặt lệnh",
+  "summary": "Cần xác nhận cơ chế chống trùng khi gửi lại yêu cầu.",
+  "artifacts": [
+    {
+      "id": "A01", "type": "GRAPH", "title": "Luồng xử lý",
+      "data": {
+        "nodes": [
+          {"id": "N1", "label": "Receive Order"},
+          {"id": "N2", "label": "Validate Order"},
+          {"id": "N3", "label": "Insert Order"}
+        ],
+        "edges": [
+          {"source": "N1", "target": "N2"},
+          {"source": "N2", "target": "N3"}
+        ]
+      }
+    },
+    {
+      "id": "A02", "type": "FINDING", "title": "Rủi ro tạo lệnh trùng",
+      "data": {
+        "severity": "HIGH", "claimType": "INFERRED",
+        "description": "Đoạn mã chưa cho biết có ràng buộc duy nhất ở cơ sở dữ liệu hay không.",
+        "recommendation": "Kiểm tra unique constraint và thử gửi hai lần cùng requestId.",
+        "evidenceRefs": ["E01"]
+      }
+    }
+  ],
+  "evidence": [
+    {"id": "E01", "source": "OrderService.java (giả lập)", "location": "dòng 42", "excerpt": "orderRepository.insert(order);"}
+  ],
+  "relationships": [
+    {"sourceId": "A02", "targetId": "A01", "type": "AFFECTS", "targetNodeId": "N3"}
+  ]
+}
